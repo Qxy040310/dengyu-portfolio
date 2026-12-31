@@ -24,6 +24,38 @@ npm.cmd run build
 npm.cmd run preview
 ```
 
+## Git 仓库与更新部署
+
+代码仓库：[`Qxy040310/dengyu-portfolio`](https://github.com/Qxy040310/dengyu-portfolio)（`main` 分支）。
+
+### 用 GitHub Desktop 更新
+
+1. 在 GitHub Desktop 左上角确认当前仓库是 `dengyu-portfolio`。
+2. 修改文案、项目或图片后，在左侧 **Changes** 中核对改动；`node_modules`、`dist`、`.preview` 等不会进入仓库。
+3. 在左下角填写 **Summary**（例如 `content: update project`），点击 **Commit to main**。
+4. 点击顶部 **Push origin**，把提交推送到 GitHub。
+
+也可以在项目目录用 Git 命令行完成同样的事：
+
+```powershell
+git add -A
+git commit -m "content: update project"
+git push origin main
+```
+
+> 页面里的「编辑信息 / 替换照片 / 编辑项目」只保存在当前浏览器，不会写入源码仓库；想让所有访客看到新内容，请修改源码默认值或重新上传构建产物。
+
+### 自动部署到 dengyu.site（EdgeOne Pages）
+
+当前 `dengyu.site` 指向 EdgeOne Pages 的直接上传项目；**仅向 GitHub 推送不会自动更新线上站点**，还需要在 EdgeOne Pages 控制台把项目关联到上面的仓库一次：
+
+1. 登录 EdgeOne Pages → 新建 / 导入 Git 项目 → 授权并选择 `Qxy040310/dengyu-portfolio`，生产分支选 `main`。
+2. 构建配置：框架预设 Vite；构建命令 `npm run build`；输出目录 `dist`；Node.js 选择 22（Vite 7 需要 Node 20.19+ 或 22.12+）。
+3. 在项目的域名管理里绑定 `dengyu.site`。如果该域名正绑定在旧的直接上传项目上，需要先按控制台提示解绑或迁移，再绑定到新项目。
+4. 关联完成后，以后在 GitHub Desktop 里 **Commit → Push origin** 就会触发 EdgeOne Pages 自动构建和发布；无需再手动上传 `dist`。
+
+首次推送后建议在 EdgeOne Pages 的部署记录里确认构建成功，并打开 `https://dengyu.site/` 检查页面、图片与编辑弹窗是否正常。
+
 ## 页面结构
 
 | 模块 | 内容 |
