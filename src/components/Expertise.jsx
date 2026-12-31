@@ -27,9 +27,10 @@ export default function Expertise() {
   const [rotated, setRotated] = useState(null);
 
   const handleCardClick = (id) => {
-    // 桌面端为悬停展开；触屏与键盘操作通过点击 / 回车切换。
+    // 桌面端为悬停展开；手机端、触屏与键盘操作通过点击 / 回车切换。
+    const isCompact = window.matchMedia('(max-width: 760px)').matches;
     const isTouch = window.matchMedia('(hover: none)').matches;
-    if (isTouch || !hovered) {
+    if (isCompact || isTouch || !hovered) {
       setRotated((current) => (current === id ? null : id));
     }
   };
