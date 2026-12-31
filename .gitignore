@@ -1,0 +1,11 @@
+node_modules
+dist
+.preview
+*.local
+.DS_Store
+Thumbs.db
+.tools
+.netlify
+.wrangler
+网站上传包
+网站上传包.zip
