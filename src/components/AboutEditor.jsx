@@ -132,7 +132,7 @@ export default function AboutEditor({ onClose, onSaved }) {
     const toolkit = Array.from(
       new Set(
         draft.toolkit
-          .split(/[、,，;；\s]+/)
+          .split(/[、,，;；\n]+/)
           .map((item) => item.trim())
           .filter(Boolean),
       ),
@@ -544,7 +544,7 @@ export default function AboutEditor({ onClose, onSaved }) {
               maxLength={240}
               autoComplete="off"
             />
-            <span className="editor-field__hint">用顿号、逗号、分号或空格分隔，例如：Figma、Blender、React。</span>
+            <span className="editor-field__hint">用顿号、逗号或分号分隔，例如：Figma、After Effects、React。</span>
           </label>
         </fieldset>
       </form>

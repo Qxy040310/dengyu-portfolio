@@ -9,9 +9,9 @@ import Reveal from './Reveal';
 import SectionMarker from './SectionMarker';
 
 const DEFAULT_AVATAR = {
-  portrait: './images/portrait-lin.webp',
-  portraitWidth: 1200,
-  portraitHeight: 1500,
+  portrait: './images/portrait.webp',
+  portraitWidth: 960,
+  portraitHeight: 1440,
   customAvatar: false,
 };
 

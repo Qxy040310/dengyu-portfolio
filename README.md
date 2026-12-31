@@ -1,8 +1,8 @@
-# 林序 LIN XU · 个人作品集（基础版）
+# 邓禹 DENG YU · 个人作品集（基础版）
 
 一个从零搭建的个人作品集单页，使用 **React 19 + Vite 7**，无 UI 框架与组件库依赖。视觉参考了提供的公路旅行海报：以暖色沙漠公路、大字号标题、衬线中文与橙红点色，建立「把想法，带到更远的地方」的叙事。
 
-人物「林序 LIN XU」、项目案例、联系方式与数据默认为示例内容，上线前请替换为你的真实信息。网站现已支持在页面内直接编辑个人信息、上传本人照片，以及新增 / 编辑自己的项目。
+站点默认内容已同步为站主保存的个人信息（邓禹 / DENG YU）、肖像与四张项目封面。项目案例文案、数据、经历、事务所名称、邮箱、微信号与社交链接仍为示例或占位内容，可在页面内继续编辑或直接修改源码。
 
 ## 启动
 
@@ -43,7 +43,9 @@ git commit -m "content: update project"
 git push origin main
 ```
 
-> 页面里的「编辑信息 / 替换照片 / 编辑项目」只保存在当前浏览器，不会写入源码仓库；想让所有访客看到新内容，请修改源码默认值或重新上传构建产物。
+> 页面里的「编辑信息 / 替换照片 / 编辑项目」只保存在当前浏览器，不会写入源码仓库；想让所有访客看到新内容，请把编辑结果同步到源码默认值并重新构建发布。
+>
+> 默认内容带有版本号 `CONTENT_REVISION`：每次把本机编辑固化为全站默认内容时递增一次，浏览器中旧版默认下保存的记录就会自动让位于新默认内容，无需访客手动清除站点数据。
 
 ### 自动部署到 dengyu.site（EdgeOne Pages）
 
@@ -102,9 +104,9 @@ git push origin main
 - `hero-desert.webp` / `hero-desert-1440.webp`：Hero 主背景（1600px 及以下视口使用 1440px 轻量版）
 - `hero-dusk-road.webp` / `hero-dusk-road-1440.webp`：Hero 轮换背景 · 黄昏公路
 - `hero-sun-trail.webp` / `hero-sun-trail-1440.webp`：Hero 轮换背景 · 日照旷野
-- `portrait-lin.webp`：人物肖像
+- `portrait.webp`：人物肖像（站主上传）
 - `about-concrete.webp`：关于模块肖像背后的建筑肌理
-- `project-qiye.webp`、`project-lumen.webp`、`project-hush.webp`、`project-fold.webp`：四个项目封面
+- `project-qiye.webp`、`project-lumen.webp`、`project-hush.webp`、`project-fold.webp`：四个项目封面（站主上传）
 
 替换图片时保留同名即可；如需不同比例，同时更新 `content.js` 中对应项目的 `width` / `height`。在页面内上传的个人照片与项目封面不写入 `public/images/`，而是保存在浏览器本机的 IndexedDB 中。
 
@@ -113,11 +115,11 @@ git push origin main
 - 设计变量在 [`src/styles/global.css`](src/styles/global.css) 顶部 `:root`。
 - 页面模块样式在 [`src/styles/sections.css`](src/styles/sections.css)，并按模块以注释分区。
 
-## 当前占位素材说明
+## 当前内容说明
 
-- 人物「林序」为虚构示例；`portrait-lin.webp` 为 AI 生成的占位人物肖像，上线前请替换为你本人或授权图片。
-- 项目案例、数据、经历与作品图均为示例，用于展示版式与交互；项目图来自 Pexels 免费图库（具体为瓶身静物、光影装置、耳机产品、平板设备等氛围图），上线前请替换为你的真实作品图。
-- 社交链接目前指向各平台首页，请替换为真实主页。
+- 姓名、英文名、电话、所在地、个人简介、肖像与项目封面已替换为站主在页面中保存的内容。
+- 项目标题与案例文案、成果数据、工作经历、能力卡片仍为示例内容；四张项目封面现为站主上传的个人照片，可按需继续在「编辑项目」中改成自己的真实作品文案与图片。
+- 事务所名称、邮箱、微信号、社交链接仍为占位内容，请按需替换为真实信息。
 
 ## 浏览器验收
 

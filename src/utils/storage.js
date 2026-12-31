@@ -93,7 +93,7 @@ export function normalizeContent(raw) {
       })
     : base.projects;
 
-  return { site, about, stats, experience, toolkit, projects };
+  return { revision: base.revision, site, about, stats, experience, toolkit, projects };
 }
 
 function openDatabase() {
@@ -159,14 +159,15 @@ function clearLocal() {
 
 /** 首次打开时读取当前浏览器里的编辑记录；没有或读取失败则使用默认内容。 */
 export async function loadContent() {
+  const isCurrent = (raw) => Boolean(raw) && typeof raw === 'object' && raw.revision === defaultContent.revision;
   try {
     const saved = await withStore('readonly', (store) => store.get(RECORD_KEY));
-    if (saved) return normalizeContent(saved);
+    if (isCurrent(saved)) return normalizeContent(saved);
   } catch {
     /* 无痕模式或浏览器禁用 IndexedDB 时使用 localStorage 兜底 */
   }
   const local = readLocal();
-  return local ? normalizeContent(local) : clone(defaultContent);
+  return isCurrent(local) ? normalizeContent(local) : clone(defaultContent);
 }
 
 /**

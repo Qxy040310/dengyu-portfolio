@@ -1,18 +1,19 @@
 // -----------------------------------------------------------------------------
 // 站点内容｜全部文案、联系方式、社交链接均集中在此文件
-// 当前为虚构的示例人物「林序 LIN XU」，上线前请替换为你的真实信息。
+// 个人信息、肖像与项目封面已同步自站主在本机浏览器中的编辑；其余项目文案、数据、
+// 经历与社交链接仍为示例内容，可继续在页面编辑器或本文件中修改。
 // -----------------------------------------------------------------------------
 
 export const site = {
   brand: '禹',
-  name: '林序',
-  latin: 'LIN XU',
+  name: '邓禹',
+  latin: 'DENG YU',
   studio: '林序设计事务所',
   role: '独立设计师 & 创意开发者',
   email: 'hello@linxu.design',
-  phone: '+86 138 0000 0000',
+  phone: '+86 15315457640',
   wechat: 'LINXU_STUDIO',
-  location: '上海 · 中国',
+  location: '四川 · 中国',
   coords: '31.2304° N / 121.4737° E',
   availability: '新项目档期 · 开放预约',
   // 社交链接为示例地址，请在 content.js 中替换为你的真实主页
@@ -33,11 +34,11 @@ export const navItems = [
 
 // 关于页的可编辑内容。默认值会随网站一起发布，用户修改后的版本保存在当前浏览器。
 export const about = {
-  portrait: './images/portrait-lin.webp',
-  portraitWidth: 1200,
-  portraitHeight: 1500,
+  portrait: './images/portrait.webp',
+  portraitWidth: 960,
+  portraitHeight: 1440,
   bio: [
-    '我是一名常驻上海的独立设计师与创意开发者。过去八年，我游走于品牌、产品与代码之间，帮助从 0 到 1 的创业团队和寻求焕新的成熟品牌，把模糊的想法变成清晰、可用、令人记住的体验。',
+    '我是一名ai学习爱好者，我将持续的学习，提升的自己的技能，展现自己的能力。一点点积累自己的作品，在一次次的创作中找到自己的方向',
     '我相信真正高级的设计是克制的：少一点装饰，多一点对材料、节奏与细节的偏执。从第一张草稿到最后一行动效代码，我亲自把控每一个环节。',
   ],
 };
@@ -118,8 +119,8 @@ export const projects = [
     category: '品牌策略 · 视觉识别 · 包装系统',
     role: '品牌设计 / 艺术指导',
     image: './images/project-qiye.webp',
-    width: 1800,
-    height: 1350,
+    width: 1920,
+    height: 1280,
     imageAlt: '栖野 QIYE 香氛品牌视觉：橄榄绿背景上的琥珀色玻璃滴管瓶与干燥花材',
     summary:
       '为独立香氛品牌栖野建立一套从命名、视觉到包装的完整体验，让「野」成为克制而有生命力的品牌语言。',
@@ -146,8 +147,8 @@ export const projects = [
     category: '创意概念 · 动态视觉 · 空间体验',
     role: '创意总监 / 视觉与交互设计',
     image: './images/project-lumen.webp',
-    width: 1350,
-    height: 1800,
+    width: 1920,
+    height: 1280,
     imageAlt: '流明 LUMEN 光影艺术展现场：琥珀色与深红色光线交织的沉浸式装置空间',
     summary:
       '一次关于「光如何被感受」的展览实验：用生成式影像与空间声音，把观众从观看者变成参与者。',
@@ -174,8 +175,8 @@ export const projects = [
     category: '产品设计 · 品牌系统 · 电商体验',
     role: '设计负责人 / 品牌与产品体验',
     image: './images/project-hush.webp',
-    width: 1350,
-    height: 1800,
+    width: 2048,
+    height: 1366,
     imageAlt: '寂听 HUSH 声音品牌视觉：暖灰色调下无线耳机、充电盒与织物表面的光影特写',
     summary:
       '为专注而生的声音品牌：从产品定义到发布体验，用「少即是静」重新讲述降噪。',
@@ -202,8 +203,8 @@ export const projects = [
     category: '产品策略 · UI / UX · 前端开发',
     role: '产品设计师 / 前端开发',
     image: './images/project-fold.webp',
-    width: 1800,
-    height: 1350,
+    width: 1920,
+    height: 1280,
     imageAlt: '方寸 FOLD 工作空间产品视觉：斜射光影下的平板电脑、键盘与手机',
     summary:
       '把项目、素材与反馈收拢进一个安静的工作界面，让创意团队少切换，多专注。',
@@ -267,8 +268,12 @@ export const strengths = [
 
 export const toolkit = ['Figma', 'After Effects', 'Blender', 'React', 'TypeScript', 'GSAP', 'Three.js', 'Notion'];
 
+// 每次把浏览器中的编辑发布为全站默认内容时递增；旧版默认下保存的本机记录会被新默认取代。
+export const CONTENT_REVISION = 2;
+
 // 汇总站内可编辑的数据，作为 ContentProvider 的初始值。
 export const defaultContent = {
+  revision: CONTENT_REVISION,
   site,
   about,
   stats,
